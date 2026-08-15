@@ -3,7 +3,7 @@
 import { ChangeEvent, useEffect, useState, useMemo } from "react";
 import * as THREE from "three";
 import { Canvas } from "@react-three/fiber";
-import { OrbitControls, Grid, Environment, ContactShadows, BoxHelper } from "@react-three/drei";
+import { OrbitControls, Grid, Environment, ContactShadows } from "@react-three/drei";
 import { STLLoader } from "three/examples/jsm/loaders/STLLoader.js";
 import jsPDF from "jspdf";
 
@@ -44,8 +44,6 @@ function ModelMesh({
   wireframe: boolean;
   showBounds: boolean;
 }) {
-  const meshRef = useState<THREE.Mesh | null>(null);
-
   useEffect(() => {
     geometry.computeVertexNormals();
     geometry.center();
@@ -61,9 +59,11 @@ function ModelMesh({
           wireframe={wireframe}
           envMapIntensity={1.5}
         />
-        {showBounds && <lineSegments geometry={new THREE.WireframeGeometry(geometry)}>
-          <lineBasicMaterial color="#06b6d4" linewidth={1} transparent opacity={0.3} />
-        </lineSegments>}
+        {showBounds && (
+          <lineSegments geometry={new THREE.WireframeGeometry(geometry)}>
+            <lineBasicMaterial color="#06b6d4" linewidth={1} transparent opacity={0.3} />
+          </lineSegments>
+        )}
       </mesh>
     </group>
   );
